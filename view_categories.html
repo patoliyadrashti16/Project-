@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>View Categories</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background: url("https://devrajhospital.co.in/wp-content/uploads/2023/03/pharmaceutical-industry.jpeg")
+               no-repeat center center/cover;
+}
+
+/* overlay */
+.overlay{
+    background: rgba(0,0,0,0.6);
+    min-height:100vh;
+    padding:50px;
+}
+
+/* CONTAINER */
+.container{
+    max-width:500px;
+    margin:auto;
+}
+
+/* CATEGORY BOX */
+.category-box{
+    background:white;
+    padding:15px;
+    margin-bottom:15px;
+    border-radius:10px;
+    text-align:center;
+    font-size:18px;
+    font-weight:bold;
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+    transition:0.3s;
+}
+
+.category-box:hover{
+    background:green;
+    color:white;
+    transform:translateX(5px);
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+
+<h2 style="text-align:center;color:white;margin-bottom:30px;">
+📂 View Categories
+</h2>
+
+<div class="container" id="categoryContainer">
+</div>
+
+</div>
+
+<script>
+
+const categories = [
+    "Medicines",
+    "Supplements",
+    "First Aid",
+    "Hygiene",
+    "Baby Care",
+    "Personal Care",
+    "capsule"
+];
+
+const container = document.getElementById("categoryContainer");
+
+categories.forEach(name=>{
+    const box = document.createElement("div");
+    box.className = "category-box";
+    box.innerHTML = name;
+    container.appendChild(box);
+});
+
+</script>
+
+</body>
+</html>

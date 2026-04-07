@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>All Orders</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:url("https://devrajhospital.co.in/wp-content/uploads/2023/03/pharmaceutical-industry.jpeg")
+    no-repeat center/cover;
+}
+
+/* overlay */
+.overlay{
+    min-height:100vh;
+    background:rgba(0,0,0,0.55);
+    padding:40px;
+}
+
+h2{
+    text-align:center;
+    color:white;
+    margin-bottom:30px;
+}
+
+/* TABLE BOX */
+.table-box{
+    max-width:1100px;
+    margin:auto;
+    background:#fff;
+    border-radius:15px;
+    padding:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th, td{
+    padding:12px;
+    text-align:center;
+    border-bottom:1px solid #ddd;
+}
+
+th{
+    background:#1f4fa5;
+    color:white;
+}
+
+tr:hover{
+    background:#f2f6ff;
+}
+
+.status{
+    padding:5px 12px;
+    border-radius:20px;
+    color:white;
+    font-size:13px;
+}
+
+.pending{ background:#ff9800; }
+.completed{ background:#4caf50; }
+.cancelled{ background:#f44336; }
+
+.delete-btn{
+    background:#f44336;
+    color:white;
+    border:none;
+    padding:6px 12px;
+    border-radius:6px;
+    cursor:pointer;
+}
+.delete-btn:hover{
+    background:#d32f2f;
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+
+<h2>🧾 All Orders</h2>
+
+<div class="table-box">
+<table>
+    <thead>
+        <tr>
+            <th>SR No.</th>
+            <th>Invoice No</th>
+            <th>Total Products</th>
+            <th>Order Date</th>
+            <th>Due Amount</th>
+            <th>Status</th>
+            <th>Delete</th>
+        </tr>
+    </thead>
+    <tbody id="orderTable">
+        <!-- rows by JS -->
+    </tbody>
+</table>
+</div>
+
+</div>
+
+<script>
+const orders = [
+    {invoice:"INV001", total:3, date:"2026-02-01", due:150, status:"Pending"},
+    {invoice:"INV002", total:5, date:"2026-02-02", due:0, status:"Completed"},
+    {invoice:"INV003", total:2, date:"2026-02-03", due:80, status:"Pending"},
+    {invoice:"INV004", total:4, date:"2026-02-03", due:0, status:"Completed"},
+    {invoice:"INV005", total:1, date:"2026-02-04", due:50, status:"Cancelled"}
+];
+
+const table = document.getElementById("orderTable");
+
+orders.forEach((o,index)=>{
+    let statusClass =
+        o.status === "Completed" ? "completed" :
+        o.status === "Cancelled" ? "cancelled" : "pending";
+
+    table.innerHTML += `
+        <tr>
+            <td>${index+1}</td>
+            <td>${o.invoice}</td>
+            <td>${o.total}</td>
+            <td>${o.date}</td>
+            <td>₹ ${o.due}</td>
+            <td><span class="status ${statusClass}">${o.status}</span></td>
+            <td><button class="delete-btn">Delete</button></td>
+        </tr>
+    `;
+});
+</script>
+
+</body>
+</html>

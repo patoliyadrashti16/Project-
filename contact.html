@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediTrack | Dashboard</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:#f4f6fb;
+}
+
+/* NAVBAR */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 40px;
+    background:white;
+    box-shadow:0 5px 20px rgba(0,0,0,0.05);
+}
+
+.logo{
+    font-size:22px;
+    font-weight:700;
+    color:#1f4fa5;
+}
+
+/* MAIN WRAPPER */
+.wrapper{
+    padding:40px 60px;
+}
+
+/* GRID TOP */
+.top-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+    margin-bottom:40px;
+}
+
+/* CARD COMMON */
+.card{
+    background:white;
+    border-radius:35px;
+    padding:30px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.05);
+}
+
+/* PROFILE CARD */
+.profile{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.profile img{
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.profile h2{
+    margin:0;
+    color:#1f4fa5;
+}
+
+.edit-btn{
+    margin-top:10px;
+    padding:8px 18px;
+    border-radius:25px;
+    border:none;
+    background:#1f4fa5;
+    color:white;
+    cursor:pointer;
+}
+
+/* STATS */
+.stats{
+    display:flex;
+    justify-content:space-between;
+}
+
+.stat-box{
+    text-align:center;
+    background:#f0f4ff;
+    padding:20px;
+    border-radius:25px;
+    flex:1;
+    margin:0 8px;
+}
+
+.stat-box h3{
+    margin:0;
+    font-size:26px;
+    color:#1f4fa5;
+}
+
+/* ORDERS */
+.orders h2{
+    margin-top:0;
+    color:#1f4fa5;
+}
+
+.order-card{
+    background:#f9faff;
+    border-radius:25px;
+    padding:20px;
+    margin-top:20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    transition:0.3s;
+}
+
+.order-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 10px 25px rgba(0,0,0,0.05);
+}
+
+.status{
+    padding:6px 15px;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:600;
+}
+
+.delivered{background:#e6f9f0;color:#0a8f5c;}
+.processing{background:#fff4e6;color:#e67e22;}
+.cancelled{background:#ffe6e6;color:#c0392b;}
+
+/* DANGER ZONE */
+.danger{
+    border:2px solid #ffdddd;
+    background:#fff5f5;
+}
+
+.delete-btn{
+    padding:12px 25px;
+    border-radius:25px;
+    border:none;
+    background:#ff4d4d;
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.delete-btn:hover{
+    background:#cc0000;
+}
+
+/* FOOTER */
+.footer{
+    background:#0f1b3d;
+    color:white;
+    padding:50px 60px;
+    margin-top:60px;
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:30px;
+}
+
+.footer h3{
+    margin-top:0;
+}
+
+.footer p, .footer a{
+    color:#ccc;
+    font-size:14px;
+    text-decoration:none;
+    margin:8px 0;
+    display:block;
+}
+
+.footer-bottom{
+    text-align:center;
+    margin-top:30px;
+    font-size:13px;
+    color:#aaa;
+}
+
+@media(max-width:900px){
+    .top-grid{
+        grid-template-columns:1fr;
+    }
+    .wrapper{
+        padding:20px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="logo">MediTrack Dashboard</div>
+</div>
+
+<div class="wrapper">
+
+    <!-- TOP GRID -->
+    <div class="top-grid">
+
+        <!-- PROFILE -->
+        <div class="card profile">
+            <img src="https://i.pravatar.cc/150?img=5">
+            <div>
+                <h2>Drashti Patel</h2>
+                <p>drashti@gmail.com</p>
+                <button class="edit-btn">Edit Profile</button>
+            </div>
+        </div>
+
+        <!-- STATS -->
+        <div class="card">
+            <div class="stats">
+                <div class="stat-box">
+                    <h3>12</h3>
+                    <p>Total Orders</p>
+                </div>
+                <div class="stat-box">
+                    <h3>2</h3>
+                    <p>Processing</p>
+                </div>
+                <div class="stat-box">
+                    <h3>10</h3>
+                    <p>Delivered</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ORDERS -->
+    <div class="card orders">
+        <h2>My Orders</h2>
+
+        <div class="order-card">
+            <div>
+                <strong>#1001</strong><br>
+                Paracetamol 500mg<br>
+                20 Feb 2026
+            </div>
+            <div class="status delivered">Delivered</div>
+        </div>
+
+        <div class="order-card">
+            <div>
+                <strong>#1002</strong><br>
+                Vitamin C Tablets<br>
+                22 Feb 2026
+            </div>
+            <div class="status processing">Processing</div>
+        </div>
+
+    </div>
+
+    <!-- DELETE ACCOUNT -->
+    <div class="card danger">
+        <h2>Danger Zone</h2>
+        <p>If you delete your account, all data will be permanently removed.</p>
+        <button class="delete-btn" onclick="confirmDelete()">Delete My Account</button>
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    <div class="footer-grid">
+        <div>
+            <h3>MediTrack</h3>
+            <p>Your trusted online pharmacy platform delivering safe and genuine medicines.</p>
+        </div>
+        <div>
+            <h3>Quick Links</h3>
+            <a href="#">Shop</a>
+            <a href="#">Orders</a>
+            <a href="#">Contact</a>
+        </div>
+        <div>
+            <h3>Contact</h3>
+            <p>Ahmedabad, Gujarat</p>
+            <p>+91 9876543210</p>
+            <p>support@meditrack.com</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        © 2026 MediTrack. All Rights Reserved.
+    </div>
+</div>
+
+<script>
+function confirmDelete(){
+    if(confirm("Are you sure you want to delete your account?")){
+        alert("Account Deleted (Demo Only)");
+    }
+}
+</script>
+
+</body>
+</html>

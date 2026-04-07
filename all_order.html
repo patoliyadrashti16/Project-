@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>All Orders | Pharmacy</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background: url("https://devrajhospital.co.in/wp-content/uploads/2023/03/pharmaceutical-industry.jpeg")
+               no-repeat center center/cover;
+}
+
+/* overlay */
+.overlay{
+    background: rgba(0,0,0,0.55);
+    min-height:100vh;
+    padding:40px;
+}
+
+/* container */
+.container{
+    max-width:1100px;
+    margin:auto;
+    background:#fff;
+    border-radius:15px;
+    padding:25px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.4);
+}
+
+/* heading */
+h2{
+    text-align:center;
+    margin-bottom:20px;
+    color:#333;
+}
+
+/* search */
+.search-box{
+    margin-bottom:15px;
+    text-align:right;
+}
+
+.search-box input{
+    padding:8px 12px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    width:220px;
+}
+
+/* table */
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th, td{
+    padding:12px;
+    text-align:center;
+    border-bottom:1px solid #ddd;
+}
+
+th{
+    background:#0d6efd;
+    color:#fff;
+}
+
+tr:hover{
+    background:#f2f2f2;
+}
+
+/* status */
+.status{
+    padding:5px 12px;
+    border-radius:20px;
+    font-size:13px;
+    color:white;
+}
+
+.pending{ background:#ffc107; color:#000; }
+.completed{ background:#28a745; }
+.cancelled{ background:#dc3545; }
+
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+
+<div class="container">
+
+<h2>🧾 All Orders</h2>
+
+<div class="search-box">
+    <input type="text" placeholder="Search Order...">
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>Order ID</th>
+            <th>Customer</th>
+            <th>Medicine</th>
+            <th>Qty</th>
+            <th>Total ₹</th>
+            <th>Date</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr>
+            <td>ORD101</td>
+            <td>Rahul Patel</td>
+            <td>Paracetamol</td>
+            <td>2</td>
+            <td>80</td>
+            <td>05-Feb-2026</td>
+            <td><span class="status completed">Completed</span></td>
+        </tr>
+
+        <tr>
+            <td>ORD102</td>
+            <td>Neha Shah</td>
+            <td>Azithromycin</td>
+            <td>1</td>
+            <td>120</td>
+            <td>06-Feb-2026</td>
+            <td><span class="status pending">Pending</span></td>
+        </tr>
+
+        <tr>
+            <td>ORD103</td>
+            <td>Amit Joshi</td>
+            <td>Cough Syrup</td>
+            <td>1</td>
+            <td>95</td>
+            <td>06-Feb-2026</td>
+            <td><span class="status cancelled">Cancelled</span></td>
+        </tr>
+
+         <tr>
+            <td>ORD104</td>
+            <td>riya patel</td>
+            <td>Combiflam</td>
+            <td>1</td>
+            <td>90</td>
+            <td>08-Feb-2026</td>
+            <td><span class="status pending">pending</span></td>
+        </tr>
+
+         <tr>
+            <td>ORD105</td>
+            <td>Krisha Mehta</td>
+            <td>Metformin</td>
+            <td>1</td>
+            <td>80</td>
+            <td>10-Feb-2026</td>
+            <td><span class="status completed">Completed</span></td>
+        </tr>
+
+         <tr>
+            <td>ORD106</td>
+            <td>Jay Patel</td>
+            <td>Betadine</td>
+            <td>1</td>
+            <td>200</td>
+            <td>11-Feb-2026</td>
+            <td><span class="status pending">pending</span></td>
+        </tr>
+
+         <tr>
+            <td>ORD107</td>
+            <td>Sneha Patel</td>
+            <td>Azithromycin 500mg</td>
+            <td>5</td>
+            <td>70</td>
+            <td>13-Feb-2026</td>
+            <td><span class="status completed">completed</span></td>
+        </tr>
+
+         <tr>
+            <td>ORD108</td>
+            <td>Harsh Vyas</td>
+            <td>Combiflam</td>
+            <td>2</td>
+            <td>95</td>
+            <td>15-Feb-2026</td>
+            <td><span class="status pending">pending</span></td>
+        </tr>
+
+         <tr>
+            <td>ORD109</td>
+            <td>Ananya Rao</td>
+            <td>ORS Powder</td>
+            <td>1</td>
+            <td>50</td>
+            <td>16-Feb-2026</td>
+            <td><span class="status cancelled">Cancelled</span></td>
+        </tr>
+
+         <tr>
+            <td>ORD110</td>
+            <td>Aarav Shah</td>
+            <td>Brufen</td>
+            <td>3</td>
+            <td>40</td>
+            <td>18-Feb-2026</td>
+            <td><span class="status completed">completed</span></td>
+        </tr>
+
+         
+    </tbody>
+</table>
+
+</div>
+</div>
+
+</body>
+</html>

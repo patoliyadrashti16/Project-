@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>All Payments</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:url("https://devrajhospital.co.in/wp-content/uploads/2023/03/pharmaceutical-industry.jpeg")
+    no-repeat center/cover;
+}
+
+/* overlay */
+.overlay{
+    min-height:100vh;
+    background:rgba(0,0,0,0.55);
+    padding:40px;
+}
+
+h2{
+    text-align:center;
+    color:white;
+    margin-bottom:20px;
+}
+
+/* total amount */
+.total-box{
+    text-align:center;
+    color:white;
+    font-size:20px;
+    margin-bottom:20px;
+}
+
+/* search */
+.search-box{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.search-box input{
+    padding:8px 15px;
+    width:250px;
+    border-radius:20px;
+    border:none;
+    outline:none;
+}
+
+/* TABLE BOX */
+.table-box{
+    max-width:1100px;
+    margin:auto;
+    background:#fff;
+    border-radius:15px;
+    padding:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th, td{
+    padding:12px;
+    text-align:center;
+    border-bottom:1px solid #ddd;
+}
+
+th{
+    background:#1f4fa5;
+    color:white;
+}
+
+tr:hover{
+    background:#f2f6ff;
+}
+
+/* delete button */
+.delete-btn{
+    background:#f44336;
+    color:white;
+    border:none;
+    padding:6px 12px;
+    border-radius:6px;
+    cursor:pointer;
+}
+.delete-btn:hover{
+    background:#d32f2f;
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+
+<h2>💳 All Payments</h2>
+
+<div class="total-box">
+    Total Amount: ₹ <span id="totalAmount">0</span>
+</div>
+
+<div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search by Name or Invoice..." onkeyup="searchPayments()">
+</div>
+
+<div class="table-box">
+<table>
+    <thead>
+        <tr>
+            <th>SR No.</th>
+            <th>Name</th>
+            <th>Invoice No</th>
+            <th>Amount</th>
+            <th>Payment Mode</th>
+            <th>Payment Date</th>
+            <th>Delete</th>
+        </tr>
+    </thead>
+    <tbody id="paymentTable"></tbody>
+</table>
+</div>
+
+</div>
+
+<script>
+
+let payments = [
+    {name:"Rahul Patel", invoice:"INV001", amount:500, mode:"Cash", date:"2026-02-01"},
+    {name:"Neha Shah", invoice:"INV002", amount:1200, mode:"UPI", date:"2026-02-02"},
+    {name:"Amit Joshi", invoice:"INV003", amount:850, mode:"Card", date:"2026-02-03"},
+    {name:"Pooja Mehta", invoice:"INV004", amount:400, mode:"Cash", date:"2026-02-03"},
+    {name:"Ravi Desai", invoice:"INV005", amount:950, mode:"UPI", date:"2026-02-04"},
+    {name:"Sneha Patel", invoice:"INV006", amount:1500, mode:"Card", date:"2026-02-05"},
+    {name:"Kunal Verma", invoice:"INV007", amount:300, mode:"Cash", date:"2026-02-06"},
+    {name:"Ananya Rao", invoice:"INV008", amount:2200, mode:"UPI", date:"2026-02-07"}
+];
+
+const table = document.getElementById("paymentTable");
+const totalAmount = document.getElementById("totalAmount");
+
+function displayPayments(data){
+    table.innerHTML = "";
+    let total = 0;
+
+    data.forEach((p,index)=>{
+        total += p.amount;
+
+        table.innerHTML += `
+            <tr>
+                <td>${index+1}</td>
+                <td>${p.name}</td>
+                <td>${p.invoice}</td>
+                <td>₹ ${p.amount}</td>
+                <td>${p.mode}</td>
+                <td>${p.date}</td>
+                <td><button class="delete-btn" onclick="deletePayment(${index})">Delete</button></td>
+            </tr>
+        `;
+    });
+
+    totalAmount.innerText = total;
+}
+
+function deletePayment(index){
+    if(confirm("Are you sure to delete this payment?")){
+        payments.splice(index,1);
+        displayPayments(payments);
+    }
+}
+
+function searchPayments(){
+    let searchValue = document.getElementById("searchInput").value.toLowerCase();
+
+    let filtered = payments.filter(p =>
+        p.name.toLowerCase().includes(searchValue) ||
+        p.invoice.toLowerCase().includes(searchValue)
+    );
+
+    displayPayments(filtered);
+}
+
+displayPayments(payments);
+
+</script>
+
+</body>
+</html>

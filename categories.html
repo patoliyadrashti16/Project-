@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediTrack | White Glass Premium</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#ffffff;
+    min-height:100vh;
+}
+
+/* Soft background depth layer */
+body::before{
+    content:"";
+    position:fixed;
+    width:600px;
+    height:600px;
+    background:radial-gradient(circle, rgba(0,198,255,0.15), transparent 70%);
+    top:-150px;
+    right:-150px;
+    z-index:-1;
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    width:500px;
+    height:500px;
+    background:radial-gradient(circle, rgba(31,79,165,0.15), transparent 70%);
+    bottom:-150px;
+    left:-150px;
+    z-index:-1;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar{
+    width:92%;
+    max-width:1200px;
+    margin:30px auto;
+    padding:18px 35px;
+    border-radius:35px;
+
+    background:rgba(255,255,255,0.65);
+    backdrop-filter:blur(25px);
+    -webkit-backdrop-filter:blur(25px);
+
+    border:1px solid rgba(255,255,255,0.8);
+
+    box-shadow:
+        0 20px 40px rgba(0,0,0,0.08),
+        inset 0 2px 6px rgba(255,255,255,0.8);
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:700;
+    background:linear-gradient(90deg,#1f4fa5,#00c6ff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip: text;
+}
+
+
+/* ================= SEARCH ================= */
+
+.search-section{
+    display:flex;
+    justify-content:center;
+    margin:70px 20px;
+}
+
+.search-box{
+    width:100%;
+    max-width:800px;
+    padding:18px 25px;
+    border-radius:60px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    background:rgba(255,255,255,0.6);
+    backdrop-filter:blur(35px);
+    -webkit-backdrop-filter:blur(35px);
+
+    border:1px solid rgba(255,255,255,0.9);
+
+    box-shadow:
+        0 25px 50px rgba(0,0,0,0.08),
+        inset 0 3px 8px rgba(255,255,255,0.9);
+
+    transition:0.4s;
+}
+
+.search-box:focus-within{
+    box-shadow:
+        0 30px 70px rgba(0,0,0,0.12),
+        0 0 0 3px rgba(0,198,255,0.3);
+}
+
+.search-box input{
+    flex:1;
+    border:none;
+    outline:none;
+    background:transparent;
+    font-size:16px;
+    color:#1f4fa5;
+}
+
+.search-btn{
+    background:rgba(255,255,255,0.7);
+    backdrop-filter:blur(25px);
+    border:1px solid rgba(255,255,255,0.9);
+    padding:10px 28px;
+    border-radius:40px;
+    color:#1f4fa5;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.4s;
+
+    box-shadow:
+        0 10px 25px rgba(0,0,0,0.08),
+        inset 0 2px 5px rgba(255,255,255,0.9);
+}
+
+.search-btn:hover{
+    transform:translateY(-4px);
+    box-shadow:
+        0 15px 35px rgba(0,0,0,0.12);
+}
+
+/* ================= CATEGORY ================= */
+
+.container{
+    width:92%;
+    max-width:1200px;
+    margin:auto;
+}
+
+.container h2{
+    margin-bottom:30px;
+    font-weight:600;
+    color:#1f4fa5;
+}
+
+.category-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:30px;
+}
+
+.category-card{
+    background:white;
+    border-radius:30px;
+    overflow:hidden;
+    transition:0.4s;
+    box-shadow:0 15px 35px rgba(0,0,0,0.08);
+}
+
+.category-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 25px 50px rgba(0,0,0,0.12);
+}
+
+.category-card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+
+.category-name{
+    padding:20px;
+    text-align:center;
+    font-weight:600;
+    color:#333;
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="logo">MediTrack</div>
+</div>
+
+<div class="search-section">
+    <div class="search-box">
+        <input type="text" placeholder="Search medicines...">
+        <button class="search-btn">Search</button>
+    </div>
+</div>
+
+<div class="container">
+<h2>Shop by Category</h2>
+
+<div class="category-grid">
+<div class="category-card">
+<img src="https://tse1.mm.bing.net/th/id/OIP.iJNa3BQmENHy70n8d3tm5QHaFW?pid=Api&P=0&h=180">
+<div class="category-name">Tablets</div>
+</div>
+
+<div class="category-card">
+<img src="https://tse1.mm.bing.net/th/id/OIP.-I2zAZdJH3wddxk0t6a1fAHaEK?pid=Api&P=0&h=180">
+<div class="category-name">Capsules</div>
+</div>
+
+<div class="category-card">
+<img src="https://images.unsplash.com/photo-1581595219315-a187dd40c322">
+<div class="category-name">Syrups</div>
+</div>
+</div>
+</div>
+
+</body>
+</html>

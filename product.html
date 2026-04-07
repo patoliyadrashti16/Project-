@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediTrack | Pharmacy in Ahmedabad</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color:white;
+}
+
+/* ===== NAVBAR ===== */
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 50px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(12px);
+    position:sticky;
+    top:0;
+}
+
+nav h2{
+    color:#00f7ff;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+}
+
+nav ul li{
+    margin-left:25px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:#00f7ff;
+}
+
+/* ===== HERO ===== */
+.hero{
+    height:90vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+}
+
+.hero h1{
+    font-size:55px;
+    background:linear-gradient(to right,#00f7ff,#00ff88);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.hero p{
+    margin-top:15px;
+    font-size:18px;
+    width:60%;
+}
+
+.hero button{
+    margin-top:25px;
+    padding:12px 30px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(to right,#00f7ff,#00ff88);
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* ===== FEATURES ===== */
+.features{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:30px;
+    padding:50px;
+}
+
+.card{
+    width:280px;
+    padding:30px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(15px);
+    text-align:center;
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 25px #00f7ff;
+}
+
+/* ===== MAP SECTION ===== */
+.map-section{
+    padding:50px;
+    text-align:center;
+}
+
+.map-container{
+    margin-top:30px;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 0 20px rgba(0,255,255,0.4);
+}
+
+/* ===== FOOTER ===== */
+footer{
+    text-align:center;
+    padding:20px;
+    background:rgba(0,0,0,0.4);
+    margin-top:40px;
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <h2>MediTrack</h2>
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="products.html">Shop</a></li>
+        <li><a href="categories.html">Categories</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <h1>Your Trusted Pharmacy in Ahmedabad</h1>
+    <p>We provide quality medicines, healthcare products and fast delivery services with 100% authenticity and best price guarantee.</p>
+    <button onclick="location.href='products.html'">Shop Now</button>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+    <div class="card">
+        <h3>💊 100% Genuine Medicines</h3>
+        <p>All products are verified and certified.</p>
+    </div>
+    <div class="card">
+        <h3>🚚 Fast Delivery</h3>
+        <p>Quick doorstep delivery across Ahmedabad.</p>
+    </div>
+    <div class="card">
+        <h3>📞 24/7 Support</h3>
+        <p>Pharmacist support anytime you need.</p>
+    </div>
+</section>
+
+<!-- MAP SECTION -->
+<section class="map-section">
+    <h2>Find Us in Ahmedabad</h2>
+
+    <div class="map-container">
+        <iframe 
+            src="https://maps.google.com/maps?q=Ahmedabad&t=&z=13&ie=UTF8&iwloc=&output=embed"
+            width="100%" 
+            height="400" 
+            frameborder="0" 
+            style="border:0;">
+        </iframe>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    © 2026 MediTrack Pharmacy | Ahmedabad | All Rights Reserved
+</footer>
+
+</body>
+</html>

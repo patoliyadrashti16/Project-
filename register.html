@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MediTrack | Register</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Segoe UI", Arial, sans-serif;
+}
+
+body{
+height:100vh;
+background:
+linear-gradient(rgba(0,0,0,0.45),rgba(0,0,0,0.45)),
+url("https://sarveshhealthcity.com/wp-content/uploads/2024/06/pharmacy-1-1-of-1-scaled.jpg");
+background-size:cover;
+background-position:center;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.signup-card{
+width:900px;
+height:560px;
+background:#fff;
+border-radius:22px;
+display:flex;
+overflow:hidden;
+box-shadow:0 25px 50px rgba(0,0,0,0.3);
+}
+
+.signup-form{
+width:50%;
+padding:55px;
+}
+
+.signup-form h2{
+font-size:30px;
+margin-bottom:10px;
+text-align:center;
+}
+
+.signup-form p{
+color:#777;
+margin-bottom:20px;
+text-align:center;
+}
+
+.input-box{
+position:relative;
+margin-bottom:15px;
+}
+
+.input-box input{
+width:100%;
+padding:14px 14px 14px 40px;
+border-radius:8px;
+border:1px solid #ccc;
+font-size:15px;
+}
+
+.input-box span{
+position:absolute;
+left:12px;
+top:13px;
+font-size:18px;
+}
+
+.password-box{
+position:relative;
+margin-bottom:10px;
+}
+
+.password-box input{
+width:100%;
+padding:14px 14px 14px 40px;
+border-radius:8px;
+border:1px solid #ccc;
+}
+
+.password-box .icon{
+position:absolute;
+left:12px;
+top:13px;
+}
+
+.signup-btn{
+width:100%;
+padding:14px;
+border:none;
+border-radius:30px;
+background:linear-gradient(135deg,#4facfe,#00f2fe);
+color:white;
+font-size:16px;
+cursor:pointer;
+margin-top:10px;
+}
+
+.google-btn{
+margin-top:10px;
+border:none;
+background:none;
+cursor:pointer;
+}
+
+.signup-image{
+width:50%;
+background:url("https://devrajhospital.co.in/wp-content/uploads/2023/03/pharmaceutical-industry.jpeg");
+background-size:cover;
+background-position:center;
+}
+
+.showpass{
+font-size:13px;
+margin-top:5px;
+}
+
+</style>
+</head>
+
+<body onload="redirectLogin()">
+
+<div class="signup-card">
+
+<div class="signup-form">
+
+<h2>Create Account ✨</h2>
+<p>Join MediTrack Pharmacy System</p>
+
+<form onsubmit="return validateForm();">
+
+<div class="input-box">
+<span>👤</span>
+<input type="text" placeholder="Username" required>
+</div>
+
+<div class="input-box">
+<span>✉️</span>
+<input type="email" placeholder="Email Address" required>
+</div>
+
+<div class="password-box">
+<span class="icon">🔒</span>
+<input type="password" id="password" placeholder="Password" required>
+</div>
+
+<div class="password-box">
+<span class="icon">🔒</span>
+<input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+</div>
+
+<label class="showpass">
+<input type="checkbox" onclick="showPassword()"> Show Password
+</label>
+
+<p style="text-align:right;font-size:13px;">
+<a href="#" style="color:#4facfe;text-decoration:none;">Forgot Password?</a>
+</p>
+
+<button class="signup-btn">Sign Up</button>
+
+</form>
+
+</div>
+
+<div class="signup-image"></div>
+
+</div>
+
+<script>
+
+function redirectLogin(){
+    window.location.href="login.html";
+}
+
+function showPassword(){
+
+let pass=document.getElementById("password");
+let confirm=document.getElementById("confirmPassword");
+
+if(pass.type==="password"){
+pass.type="text";
+confirm.type="text";
+}
+else{
+pass.type="password";
+confirm.type="password";
+}
+
+}
+
+function validateForm(){
+
+let pass=document.getElementById("password").value;
+let confirm=document.getElementById("confirmPassword").value;
+
+if(pass!==confirm){
+
+alert("Passwords do not match!");
+return false;
+
+}
+
+alert("Registration Successful!");
+window.location.href="login.html";
+
+}
+
+</script>

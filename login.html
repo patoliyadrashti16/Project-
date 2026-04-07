@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MediTrack |Admin Sign In</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI", Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,0.45),rgba(0,0,0,0.45)),
+    url("https://sarveshhealthcity.com/wp-content/uploads/2024/06/pharmacy-1-1-of-1-scaled.jpg");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.login-card{
+    width:900px;
+    height:520px;
+    background:#fff;
+    border-radius:22px;
+    display:flex;
+    overflow:hidden;
+    box-shadow:0 25px 50px rgba(0,0,0,0.3);
+}
+
+.login-form{
+    width:50%;
+    padding:55px;
+}
+
+/* CENTER HEADING */
+.login-form h2{
+    font-size:30px;
+    margin-bottom:10px;
+    text-align:center;
+}
+
+.login-form p{
+    color:#777;
+    margin-bottom:30px;
+    text-align:center;
+}
+
+input{
+    width:100%;
+    padding:14px;
+    margin-bottom:15px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    font-size:15px;
+}
+
+.password-box{
+    position:relative;
+}
+
+.password-box span{
+    position:absolute;
+    right:15px;
+    top:14px;
+    cursor:pointer;
+    font-size:14px;
+}
+
+.forgot{
+    text-align:right;
+    font-size:13px;
+    margin-bottom:20px;
+}
+
+.forgot a{
+    text-decoration:none;
+    color:#4facfe;
+}
+
+.login-btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(135deg,#4facfe,#00f2fe);
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+/* SIGN UP BELOW SIGN IN */
+.signup{
+    margin:15px 0 20px;
+    font-size:14px;
+    text-align:center;
+}
+
+.signup a{
+    color:#4facfe;
+    text-decoration:none;
+    font-weight:600;
+}
+
+/* OR LINE */
+.or{
+    text-align:center;
+    margin:15px 0;
+    font-size:13px;
+    color:#999;
+}
+
+/* GOOGLE BUTTON */
+.google-btn{
+    width:100%;
+    padding:13px;
+    border-radius:30px;
+    border:1px solid #ccc;
+    background:white;
+    cursor:pointer;
+    font-size:15px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+}
+
+.google-btn img{
+    width:20px;
+}
+
+/* RIGHT IMAGE */
+.login-image{
+    width:50%;
+    background:url("https://devrajhospital.co.in/wp-content/uploads/2023/03/pharmaceutical-industry.jpeg");
+    background-size:cover;
+    background-position:center;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .login-card{
+        flex-direction:column;
+        width:90%;
+        height:auto;
+    }
+    .login-form,.login-image{
+        width:100%;
+    }
+    .login-image{
+        height:230px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-card">
+
+    <div class="login-form">
+        <h2>Admin Sign In </h2>
+        <p>Login to MediTrack Pharmacy System</p>
+
+        <input type="email" placeholder="Email Address" required>
+
+        <div class="password-box">
+            <input type="password" id="password" placeholder="Password" required>
+            <span onclick="togglePassword()">👁️</span>
+        </div>
+
+        <div class="forgot">
+            <a href="#">Forgot password?</a>
+        </div>
+
+        <button class="login-btn" onclick="login()">Sign In</button>
+
+        <div class="signup">
+            Don’t have an account?
+            <a href="register.html">Sign Up</a>
+        </div>
+
+        <div class="or">OR</div>
+
+        <button class="google-btn">
+            <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg">
+            Continue with Google
+        </button>
+    </div>
+
+    <div class="login-image"></div>
+
+</div>
+
+<script>
+function togglePassword(){
+    let pass = document.getElementById("password");
+    pass.type = pass.type === "password" ? "text" : "password";
+}
+
+function login(){
+    window.location.href="welcome.html";
+}
+</script>
+
+</body>
+</html>

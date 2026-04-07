@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MediTrack | User Sign Up</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI", Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,0.45),rgba(0,0,0,0.45)),
+    url("https://sarveshhealthcity.com/wp-content/uploads/2024/06/pharmacy-1-1-of-1-scaled.jpg");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.signup-card{
+    width:900px;
+    height:560px;
+    background:#fff;
+    border-radius:22px;
+    display:flex;
+    overflow:hidden;
+    box-shadow:0 25px 50px rgba(0,0,0,0.3);
+}
+
+.signup-form{
+    width:50%;
+    padding:55px;
+}
+
+.signup-form h2{
+    font-size:30px;
+    margin-bottom:10px;
+    text-align:center;
+}
+
+.signup-form p{
+    color:#777;
+    margin-bottom:30px;
+    text-align:center;
+}
+
+input{
+    width:100%;
+    padding:14px;
+    margin-bottom:15px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    font-size:15px;
+    transition:0.3s;
+}
+
+input:focus{
+    border-color:#4facfe;
+    outline:none;
+}
+
+.password-box{
+    position:relative;
+}
+
+.password-box span{
+    position:absolute;
+    right:15px;
+    top:14px;
+    cursor:pointer;
+    font-size:14px;
+}
+
+.forgot{
+    text-align:right;
+    font-size:13px;
+    margin-bottom:20px;
+}
+
+.forgot a{
+    text-decoration:none;
+    color:#4facfe;
+}
+
+.forgot a:hover{
+    text-decoration:underline;
+}
+
+.signup-btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(135deg,#4facfe,#00f2fe);
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.signup-btn:hover{
+    opacity:0.9;
+}
+
+.or{
+    text-align:center;
+    margin:15px 0;
+    font-size:13px;
+    color:#999;
+}
+
+.google-btn{
+    width:100%;
+    padding:13px;
+    border-radius:30px;
+    border:1px solid #ccc;
+    background:white;
+    cursor:pointer;
+    font-size:15px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    transition:0.3s;
+}
+
+.google-btn:hover{
+    background:#f5f5f5;
+}
+
+.google-btn img{
+    width:20px;
+}
+
+.bottom-text{
+    text-align:center;
+    margin-top:20px;
+    font-size:14px;
+}
+
+.bottom-text a{
+    color:#4facfe;
+    text-decoration:none;
+    font-weight:500;
+}
+
+.bottom-text a:hover{
+    text-decoration:underline;
+}
+
+.signup-image{
+    width:50%;
+    background:url("https://devrajhospital.co.in/wp-content/uploads/2023/03/pharmaceutical-industry.jpeg");
+    background-size:cover;
+    background-position:center;
+}
+
+@media(max-width:768px){
+    .signup-card{
+        flex-direction:column;
+        width:90%;
+        height:auto;
+    }
+    .signup-form,.signup-image{
+        width:100%;
+    }
+    .signup-image{
+        height:230px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="signup-card">
+
+    <div class="signup-form">
+        <h2>Create Account ✨</h2>
+        <p>Join MediTrack Pharmacy System</p>
+
+        <form onsubmit="signup(event)">
+            <input type="text" placeholder="Username" required>
+            <input type="email" placeholder="Email Address" required>
+
+            <div class="password-box">
+                <input type="password" id="password" placeholder="Password" required>
+                <span onclick="togglePassword()">👁️</span>
+            </div>
+
+            <div class="forgot">
+                <a href="forgot_password.html">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="signup-btn">Sign Up</button>
+        </form>
+
+        <div class="or">OR</div>
+
+        <button class="google-btn" onclick="googleLogin()">
+            <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg">
+            Continue with Google
+        </button>
+
+        <div class="bottom-text">
+            Already have an account? 
+            <a href="login.html">Sign In</a>
+        </div>
+    </div>
+
+    <div class="signup-image"></div>
+
+</div>
+
+<script>
+function togglePassword(){
+    let pass = document.getElementById("password");
+    pass.type = pass.type === "password" ? "text" : "password";
+}
+
+function signup(event){
+    event.preventDefault();
+    alert("Account Created Successfully!");
+    window.location.href="user_dashboard.html";
+}
+
+function googleLogin(){
+    alert("Google Sign In Coming Soon!");
+}
+</script>
+
+</body>
+</html>

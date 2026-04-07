@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediTrack | Checkout</title>
+
+<!-- Razorpay Script -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<style>
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:#f4f6fb;
+}
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 40px;
+background:white;
+box-shadow:0 5px 20px rgba(0,0,0,0.05);
+}
+
+.logo{
+font-size:22px;
+font-weight:700;
+color:#1f4fa5;
+}
+
+.wrapper{
+display:grid;
+grid-template-columns:2fr 1fr;
+gap:30px;
+padding:40px 60px;
+}
+
+.card{
+background:white;
+border-radius:30px;
+padding:30px;
+box-shadow:0 15px 35px rgba(0,0,0,0.05);
+}
+
+h2{
+color:#1f4fa5;
+margin-bottom:15px;
+}
+
+.input-group{
+margin-bottom:14px;
+}
+
+.input-group input,
+.input-group textarea{
+width:100%;
+padding:10px 14px;
+border-radius:14px;
+border:1px solid #ddd;
+font-size:14px;
+outline:none;
+}
+
+textarea{
+height:70px;
+resize:none;
+}
+
+.payment-option{
+display:flex;
+align-items:center;
+margin-bottom:12px;
+cursor:pointer;
+}
+
+.payment-option input{
+margin-right:10px;
+}
+
+.summary-item{
+display:flex;
+justify-content:space-between;
+margin-bottom:10px;
+}
+
+.summary-total{
+display:flex;
+justify-content:space-between;
+font-weight:bold;
+margin-top:15px;
+font-size:16px;
+}
+
+.pay-btn{
+margin-top:18px;
+width:100%;
+padding:12px;
+border-radius:25px;
+border:none;
+background:#1f4fa5;
+color:white;
+font-weight:600;
+cursor:pointer;
+}
+
+#successMsg{
+display:none;
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:#e6f9f0;
+padding:30px;
+border-radius:20px;
+text-align:center;
+}
+
+@media(max-width:900px){
+.wrapper{
+grid-template-columns:1fr;
+padding:20px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+<div class="logo">MediTrack Checkout</div>
+</div>
+
+<div class="wrapper">
+
+<!-- LEFT -->
+<div class="card">
+
+<h2>Billing Details</h2>
+
+<div class="input-group">
+<input type="text" id="name" placeholder="Full Name">
+</div>
+
+<div class="input-group">
+<input type="email" id="email" placeholder="Email">
+</div>
+
+<div class="input-group">
+<input type="tel" id="phone" placeholder="Phone">
+</div>
+
+<div class="input-group">
+<textarea id="address" placeholder="Address"></textarea>
+</div>
+
+<h2>Payment Options</h2>
+
+<div class="payment-option">
+<input type="radio" name="payment" id="online" checked>
+<label>💳 Card / UPI</label>
+</div>
+
+<div class="payment-option">
+<input type="radio" name="payment" id="cod">
+<label>💰 Cash on Delivery</label>
+</div>
+
+<button class="pay-btn" onclick="payNow()">Pay Now</button>
+
+</div>
+
+<!-- RIGHT -->
+<div class="card">
+
+<h2>Order Summary</h2>
+
+<div class="summary-item">
+<span>Subtotal</span>
+<span id="subtotal">₹ 0</span>
+</div>
+
+<div class="summary-item">
+<span>GST (5%)</span>
+<span id="gst">₹ 0</span>
+</div>
+
+<div class="summary-item">
+<span>Delivery</span>
+<span id="delivery">₹ 40</span>
+</div>
+
+<div class="summary-total">
+<span>Total</span>
+<span id="total">₹ 0</span>
+</div>
+
+</div>
+
+</div>
+
+<div id="successMsg">
+<h3>✅ Payment Successful</h3>
+<p>Your order has been placed</p>
+</div>
+
+<script>
+
+// ✅ GET TOTAL FROM CART
+let total = parseFloat(localStorage.getItem("totalAmount")) || 0;
+
+// fallback (avoid 0 issue)
+if(total <= 0){
+total = 100; // testing mate
+}
+
+// breakdown
+let subtotal = total / 1.05 - 40;
+if(subtotal < 0) subtotal = 0;
+
+let gst = subtotal * 0.05;
+let delivery = subtotal > 0 ? 40 : 0;
+
+// UI update
+document.getElementById("subtotal").innerText = "₹ " + subtotal.toFixed(2);
+document.getElementById("gst").innerText = "₹ " + gst.toFixed(2);
+document.getElementById("delivery").innerText = "₹ " + delivery;
+document.getElementById("total").innerText = "₹ " + total.toFixed(2);
+
+// 💳 PAYMENT
+function payNow(){
+
+let method = document.querySelector('input[name="payment"]:checked').id;
+
+// COD
+if(method === "cod"){
+showSuccess();
+localStorage.removeItem("cart");
+return;
+}
+
+// Razorpay
+var options = {
+    key: "YOUR_KEY_ID",
+    amount: "50000", // in paise
+    currency: "INR",
+    name: "MediTrack",
+    description: "Test Payment",
+
+    prefill: {
+        name: "Drashti Patoliya",
+        email: "test@gmail.com",
+        contact: "9999999999"
+    },
+
+    handler: function (response) {
+        console.log(response);
+    }
+};
+
+var rzp = new Razorpay(options);
+rzp.open();
+
+}
+
+// SUCCESS
+function showSuccess(){
+document.getElementById("successMsg").style.display="block";
+
+setTimeout(()=>{
+document.getElementById("successMsg").style.display="none";
+window.location.href="user_dashboard.html";
+},3000);
+}
+
+</script>
+
+</body>
+</html>

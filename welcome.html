@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MediTrack | Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI", Arial, sans-serif;
+}
+
+body{
+    display:flex;
+    height:100vh;
+    background:#f4f6fb;
+}
+
+/* SIDEBAR */
+.sidebar{
+    width:250px;
+    background:linear-gradient(180deg,#1f4fa5,#163b7a);
+    color:white;
+    padding:20px;
+}
+
+.sidebar h2{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.sidebar a{
+    display:block;
+    padding:12px 15px;
+    margin-bottom:10px;
+    color:white;
+    text-decoration:none;
+    border-radius:8px;
+    transition:0.3s;
+}
+
+.sidebar a:hover{
+    background:rgba(255,255,255,0.2);
+}
+
+/* MAIN */
+.main{
+    flex:1;
+    padding:30px;
+    overflow-y:auto;
+}
+
+.main h1{
+    margin-bottom:5px;
+}
+
+.main p{
+    color:#666;
+    margin-bottom:25px;
+}
+
+/* CARDS */
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:15px;
+    margin-bottom:30px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+    text-align:center;
+}
+
+.card h3{
+    font-size:16px;
+    margin-bottom:8px;
+    color:#444;
+}
+
+.card p{
+    font-size:20px;
+    font-weight:bold;
+    color:#1f4fa5;
+}
+
+/* CHART SECTION */
+.chart-section{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.chart-box{
+    background:white;
+    padding:15px;
+    border-radius:15px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+    height:280px;
+}
+
+.chart-box canvas{
+    max-height:200px;
+}
+
+/* LOGOUT */
+.logout{
+    margin-top:20px;
+    background:#ff4d4d;
+    text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <h2>💊 MediTrack</h2>
+
+   <a href="insert_product.html">➕ Insert Product</a>
+    <a href="insert_categories.html">📂 insert Categories</a>
+    <a href="view_product.html">📦 View Products</a>
+    <a href="view_categories.html">📦 view categories</a>
+    <a href="all_order.html">🧾 All Orders</a>
+    <a href="list_user.html">👥 List Users</a>
+    <a href="all_payment.html">💳 All Payments</a>
+
+    <a href="login.html" class="logout">🚪 Log Out</a>
+</div>
+
+
+<!-- MAIN CONTENT -->
+<div class="main">
+    <h1>Welcome Back, Admin 👋</h1>
+    <p>Here’s what’s happening in your pharmacy today</p>
+
+    <!-- STAT CARDS -->
+    <div class="cards">
+        <div class="card">
+            <h3>Total Products</h3>
+            <p>120</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Categories</h3>
+            <p>15</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Orders</h3>
+            <p>340</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Users</h3>
+            <p>58</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Revenue</h3>
+            <p>₹1,25,000</p>
+        </div>
+    </div>
+
+    <!-- CHARTS -->
+    <div class="chart-section">
+        <div class="chart-box">
+            <canvas id="salesChart"></canvas>
+        </div>
+
+        <div class="chart-box">
+            <canvas id="orderChart"></canvas>
+        </div>
+    </div>
+
+</div>
+
+<script>
+/* Sales Chart (Bar) */
+new Chart(document.getElementById("salesChart"),{
+    type:"bar",
+    data:{
+        labels:["Jan","Feb","Mar","Apr","May","Jun"],
+        datasets:[{
+            label:"Monthly Sales",
+            data:[12000,19000,15000,22000,18000,25000],
+            backgroundColor:"#1f4fa5"
+        }]
+    },
+    options:{
+        responsive:true,
+        maintainAspectRatio:false,
+        plugins:{
+            legend:{display:false}
+        }
+    }
+});
+
+/* Orders Chart (Pie) */
+new Chart(document.getElementById("orderChart"),{
+    type:"doughnut",
+    data:{
+        labels:["Completed","Pending","Cancelled"],
+        datasets:[{
+            data:[220,80,40],
+            backgroundColor:["#4caf50","#ff9800","#f44336"]
+        }]
+    },
+    options:{
+        responsive:true,
+        maintainAspectRatio:false
+    }
+});
+</script>
+
+</body>
+</html>

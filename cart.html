@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediTrack | Cart</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#e6f0ff,#f9fbff);
+min-height:100vh;
+}
+
+/* HEADER */
+
+header{
+background:#131921;
+color:white;
+padding:18px 40px;
+font-size:22px;
+font-weight:bold;
+letter-spacing:1px;
+}
+
+/* CONTAINER */
+
+.container{
+display:flex;
+gap:25px;
+padding:30px 40px;
+}
+
+/* CART ITEMS */
+
+.cart-items{
+flex:3;
+background:rgba(255,255,255,0.7);
+backdrop-filter:blur(10px);
+padding:25px;
+border-radius:10px;
+box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+.cart-items h2{
+margin-bottom:20px;
+}
+
+/* ITEM */
+
+.cart-item{
+display:flex;
+gap:20px;
+border-bottom:1px solid #ddd;
+padding:20px 0;
+transition:0.3s;
+}
+
+.cart-item:hover{
+background:#f9fbff;
+}
+
+.cart-item img{
+width:120px;
+height:120px;
+object-fit:cover;
+border-radius:8px;
+}
+
+/* DETAILS */
+
+.item-details{
+flex:1;
+}
+
+.item-title{
+font-size:18px;
+margin-bottom:10px;
+font-weight:600;
+}
+
+.price{
+color:#B12704;
+font-weight:bold;
+margin-bottom:10px;
+font-size:17px;
+}
+
+.qty-select{
+padding:6px;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+.remove-btn{
+color:#007185;
+cursor:pointer;
+font-size:14px;
+margin-top:6px;
+display:inline-block;
+}
+
+.remove-btn:hover{
+text-decoration:underline;
+}
+
+/* SUMMARY */
+
+.summary{
+flex:1;
+background:rgba(255,255,255,0.7);
+backdrop-filter:blur(10px);
+padding:25px;
+border-radius:10px;
+box-shadow:0 10px 30px rgba(0,0,0,0.08);
+height:fit-content;
+}
+
+.summary h3{
+margin-bottom:15px;
+}
+
+.summary p{
+margin:10px 0;
+font-size:15px;
+}
+
+.checkout-btn{
+width:100%;
+padding:12px;
+background:#FFD814;
+border:none;
+border-radius:10px;
+cursor:pointer;
+font-weight:bold;
+font-size:16px;
+margin-top:10px;
+transition:0.3s;
+}
+
+.checkout-btn:hover{
+background:#f7ca00;
+transform:scale(1.03);
+}
+
+/* EMPTY */
+
+.empty{
+text-align:center;
+padding:40px;
+color:gray;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+.container{
+flex-direction:column;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+🛒 MediTrack Cart
+</header>
+
+<div class="container">
+
+<div class="cart-items">
+<h2>Shopping Cart</h2>
+<div id="cartContainer"></div>
+</div>
+
+<div class="summary">
+
+<h3>Order Summary</h3>
+
+<p>Subtotal: ₹ <span id="subtotal">0</span></p>
+<p>GST (5%): ₹ <span id="gst">0</span></p>
+<p>Delivery: ₹ <span id="delivery">40</span></p>
+
+<hr>
+
+<h3>Total: ₹ <span id="total">0</span></h3>
+
+<button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+
+</div>
+
+</div>
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart"));
+
+if(!cart || cart.length===0){
+
+cart=[
+{
+title:"Paracetamol Tablets",
+price:50,
+qty:1,
+img:"https://images.unsplash.com/photo-1587854692152-cbe660dbde88"
+},
+{
+title:"Cough Syrup",
+price:120,
+qty:1,
+img:"https://images.unsplash.com/photo-1603398938378-e54eab446dde"
+},
+{
+title:"Vitamin C Capsules",
+price:200,
+qty:1,
+img:"https://images.unsplash.com/photo-1584362917165-526a968579e8"
+}
+];
+
+}
+
+function renderCart(){
+
+let container=document.getElementById("cartContainer");
+container.innerHTML="";
+
+let subtotal=0;
+
+if(cart.length===0){
+container.innerHTML="<div class='empty'>Your Cart is Empty</div>";
+}
+
+cart.forEach((item,index)=>{
+
+let itemTotal=item.price*item.qty;
+subtotal+=itemTotal;
+
+container.innerHTML+=`
+<div class="cart-item">
+<img src="${item.img}">
+<div class="item-details">
+<div class="item-title">${item.title}</div>
+<div class="price">₹ ${item.price}</div>
+
+<select class="qty-select" onchange="changeQty(${index},this.value)">
+${[1,2,3,4,5].map(q=>`<option value="${q}" ${item.qty==q?'selected':''}>Qty: ${q}</option>`).join("")}
+</select>
+
+<div class="remove-btn" onclick="removeItem(${index})">Delete</div>
+</div>
+</div>
+`;
+
+});
+
+let gst=subtotal*0.05;
+let delivery=subtotal>0?40:0;
+let total=subtotal+gst+delivery;
+
+document.getElementById("subtotal").innerText=subtotal.toFixed(2);
+document.getElementById("gst").innerText=gst.toFixed(2);
+document.getElementById("delivery").innerText=delivery;
+document.getElementById("total").innerText=total.toFixed(2);
+
+// 🔥 SAVE TOTAL FOR PAYMENT PAGE
+localStorage.setItem("totalAmount", total.toFixed(2));
+localStorage.setItem("cart",JSON.stringify(cart));
+
+}
+
+function changeQty(index,value){
+cart[index].qty=parseInt(value);
+renderCart();
+}
+
+function removeItem(index){
+cart.splice(index,1);
+renderCart();
+}
+
+// ✅ UPDATED CHECKOUT (redirect to payment page)
+function checkout(){
+
+if(cart.length===0){
+alert("Cart Empty ❌");
+return;
+}
+
+// total already stored in localStorage
+window.location.href="payment.html";
+
+}
+
+renderCart();
+
+</script>
+
+</body>
+</html>

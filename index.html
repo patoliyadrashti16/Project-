@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MediTrack | Pharmacy Management System</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            height: 100vh;
+            background:
+                linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+                url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRouANYicOpjfwOCvReTRP1dyw-D2Cncy7gdw&s");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 85%;
+            height: 80%;
+            position: relative;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+            text-align: center;
+            color: white;
+            padding-top: 80px;
+            box-sizing: border-box;
+        }
+
+        .logo {
+            position: absolute;
+            top: 30px;
+            left: 50px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        h1 {
+            font-size: 50px;
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 20px;
+            margin-bottom: 120px;
+            opacity: 0.9;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 70px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            color: #fff;
+            border: none;
+            padding: 18px 60px;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.4s;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 32px;
+            }
+
+            p {
+                font-size: 16px;
+                margin-bottom: 60px;
+            }
+
+            .btn-container {
+                flex-direction: column;
+                gap: 25px;
+            }
+
+            .btn {
+                width: 220px;
+            }
+
+            .logo {
+                left: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="logo">💊 MediTrack</div>
+
+        <h1>MEDITRACK</h1>
+        <p>
+            Smart Pharmacy Management System <br>
+            Fast • Secure • Reliable
+        </p>
+
+        <div class="btn-container">
+         <button class="btn" onclick="window.location.href='login.html'">Sign In</button>
+         <button class="btn" onclick="window.location.href='register.html'">Sign Up</button>
+
+        </div>
+    </div>
+
+    <script>
+        function signIn() {
+            window.location.href = "login.html";
+        }
+
+        function signUp() {
+            window.location.href = "register.html";
+        }
+    </script>
+
+</body>
+</html>

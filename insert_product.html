@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add Product | MediTrack</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-image: url('https://devrajhospital.co.in/wp-content/uploads/2023/03/pharmaceutical-industry.jpeg');
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.form-box {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 30px 40px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+    width: 400px;
+    text-align: center;
+}
+
+.form-box img {
+    width: 80px;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-top: 10px;
+    text-align: left;
+    font-weight: bold;
+}
+
+input, select {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 20px;
+    background-color: #1f4fa5;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+button:hover{
+    background-color:#163d82;
+}
+</style>
+</head>
+
+<body>
+
+<div class="form-box">
+
+<img src="https://img.freepik.com/premium-vector/pharmacy-logo-design-professional-modern-vector-design_579306-26324.jpg?w=360">
+
+<h2>Add New Product</h2>
+
+<form onsubmit="saveProduct(event)">
+
+<label>Product Name:</label>
+<input type="text" id="pname" required>
+
+<label>Image:</label>
+<input type="file" id="pimg" accept="image/*" required>
+
+<label>Price:</label>
+<input type="number" id="pprice" required>
+
+<label>Category:</label>
+<select id="pcategory" required>
+<option value="">--Select Category--</option>
+<option value="Tablet">Tablet</option>
+<option value="Capsule">Capsule</option>
+<option value="Syrup">Syrup</option>
+<option value="Ointment">Ointment</option>
+<option value="nutrition product">Other</option>
+<option value="nutrition product">Other</option>
+</select>
+
+<button type="submit">Add Product</button>
+
+</form>
+
+</div>
+
+<script>
+
+function saveProduct(e){
+    e.preventDefault();
+
+    let name = document.getElementById("pname").value.trim();
+    let price = parseInt(document.getElementById("pprice").value);
+    let category = document.getElementById("pcategory").value;
+    let imgInput = document.getElementById("pimg");
+
+    if(!imgInput.files[0]){
+        alert("Please select image");
+        return;
+    }
+
+    let products = JSON.parse(localStorage.getItem("products")) || [];
+
+    let reader = new FileReader();
+
+    reader.onload = function(){
+
+        let newProduct = {
+            id: Date.now(),  // Unique ID
+            title: name,
+            price: price,
+            category: category,
+            img: reader.result
+        };
+
+        products.push(newProduct);
+
+        localStorage.setItem("products", JSON.stringify(products));
+
+        alert("Product Added Successfully!");
+
+        window.location.href = "view_product.html";   // main page
+    }
+
+    reader.readAsDataURL(imgInput.files[0]);
+}
+
+</script>
+
+</body>
+</html>

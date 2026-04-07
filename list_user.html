@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>list users</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:url("https://devrajhospital.co.in/wp-content/uploads/2023/03/pharmaceutical-industry.jpeg")
+    no-repeat center/cover;
+}
+
+/* overlay */
+.overlay{
+    min-height:100vh;
+    background:rgba(0,0,0,0.55);
+    padding:40px;
+}
+
+h2{
+    text-align:center;
+    color:white;
+    margin-bottom:30px;
+}
+
+/* TABLE BOX */
+.table-box{
+    max-width:1100px;
+    margin:auto;
+    background:#fff;
+    border-radius:15px;
+    padding:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th, td{
+    padding:12px;
+    text-align:center;
+    border-bottom:1px solid #ddd;
+}
+
+th{
+    background:#1f4fa5;
+    color:white;
+}
+
+tr:hover{
+    background:#f2f6ff;
+}
+
+.status{
+    padding:5px 10px;
+    border-radius:20px;
+    font-size:13px;
+    color:white;
+}
+
+.pending{ background:#ff9800; }
+.completed{ background:#4caf50; }
+.cancelled{ background:#f44336; }
+
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+
+<h2>🧾 List Users</h2>
+
+<div class="table-box">
+<table>
+    <thead>
+        <tr>
+            <th>Order ID</th>
+            <th>Customer Name</th>
+            <th>Product</th>
+            <th>Quantity</th>
+            <th>Total Price</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody id="orderTable">
+    </tbody>
+</table>
+</div>
+
+</div>
+
+<script>
+const orders = [
+    {id:101, name:"Rahul Patel", product:"Paracetamol 500mg", qty:2, price:100, status:"Pending"},
+    {id:102, name:"Neha Shah", product:"Vitamin C", qty:1, price:120, status:"Completed"},
+    {id:103, name:"Amit Joshi", product:"Cough Syrup", qty:3, price:270, status:"Pending"},
+    {id:104, name:"Pooja Mehta", product:"Bandage", qty:5, price:150, status:"Completed"},
+    {id:105, name:"Ravi Desai", product:"Sanitizer", qty:2, price:160, status:"Cancelled"},
+    {id:106, name:"Sneha Patel", product:"Dolo 650", qty:4, price:240, status:"Completed"},
+    {id:107, name:"Kunal Verma", product:"Azithromycin", qty:1, price:180, status:"Pending"},
+    {id:108, name:"Ananya Rao", product:"Insulin Injection", qty:2, price:900, status:"Completed"},
+    {id:109, name:"Harsh Vyas", product:"Metformin", qty:3, price:300, status:"Cancelled"},
+    {id:110, name:"Diya Trivedi", product:"ORS Powder", qty:6, price:180, status:"Completed"}
+];
+
+const table = document.getElementById("orderTable");
+
+orders.forEach(o=>{
+    let statusClass =
+        o.status === "Completed" ? "completed" :
+        o.status === "Cancelled" ? "cancelled" : "pending";
+
+    table.innerHTML += `
+        <tr>
+            <td>#${o.id}</td>
+            <td>${o.name}</td>
+            <td>${o.product}</td>
+            <td>${o.qty}</td>
+            <td>₹ ${o.price}</td>
+            <td><span class="status ${statusClass}">${o.status}</span></td>
+        </tr>
+    `;
+});
+</script>
+
+</body>
+</html>

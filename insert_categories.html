@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Insert Category</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{
+    background: url('https://devrajhospital.co.in/wp-content/uploads/2023/03/pharmaceutical-industry.jpeg') no-repeat center center fixed;
+    background-size: cover;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.container{
+    background: rgba(255,255,255,0.95);
+    padding: 30px;
+    border-radius: 15px;
+    width: 400px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+input[type=text]{
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+input[type=submit]{
+    width:100%;
+    padding:10px;
+    background:#1f4fa5;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+input[type=submit]:hover{
+    background:#155295;
+}
+.message{
+    color:red;
+    text-align:center;
+    margin-bottom:15px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>➕ Insert Category</h2>
+    <form method="post" action = "view_categories.html">
+        <input type="text" name="category_name" placeholder="Enter Category Name" required>
+        <input type="submit" name="submit" value="Add Category">
+    </form>
+</div>
+
+</body>
+</html>

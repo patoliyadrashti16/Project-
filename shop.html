@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediTrack | Shop</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:#ffffff;
+}
+
+/* NAVBAR */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 35px;
+    background:white;
+    box-shadow:0 4px 15px rgba(0,0,0,0.05);
+}
+
+.logo{
+    font-size:20px;
+    font-weight:700;
+    color:#1f4fa5;
+}
+
+.nav-links a{
+    margin-left:20px;
+    text-decoration:none;
+    color:#333;
+    font-size:14px;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:#1f4fa5;
+}
+
+/* SEARCH */
+.search-wrapper{
+    display:flex;
+    justify-content:center;
+    margin:25px;
+}
+
+.search-box{
+    width:420px;
+    position:relative;
+}
+
+.search-box input{
+    width:100%;
+    padding:12px 45px 12px 20px;
+    border-radius:30px;
+    border:1px solid rgba(31,79,165,0.2);
+    font-size:14px;
+    outline:none;
+    backdrop-filter:blur(10px);
+}
+
+.search-icon{
+    position:absolute;
+    right:15px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#1f4fa5;
+}
+
+/* PRODUCTS GRID */
+.products{
+    padding:20px 50px 50px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+/* CARD */
+.card{
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 8px 20px rgba(0,0,0,0.05);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 15px 30px rgba(0,0,0,0.08);
+}
+
+.card img{
+    width:100%;
+    height:150px;
+    object-fit:cover;
+}
+
+/* CONTENT */
+.card-content{
+    padding:15px;
+}
+
+.card-content h3{
+    margin:0 0 6px;
+    font-size:15px;
+    color:#1f4fa5;
+}
+
+.description{
+    font-size:12px;
+    color:#555;
+    line-height:1.5;
+    height:45px;
+    overflow:hidden;
+}
+
+.price{
+    font-weight:700;
+    font-size:15px;
+    margin:8px 0;
+}
+
+.rating{
+    font-size:13px;
+    color:gold;
+    margin-bottom:8px;
+}
+
+/* BUTTON */
+.add-btn{
+    width:100%;
+    padding:8px;
+    border-radius:20px;
+    border:1px solid rgba(31,79,165,0.3);
+    background:rgba(255,255,255,0.6);
+    color:#1f4fa5;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.add-btn:hover{
+    background:#1f4fa5;
+    color:white;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .products{
+        padding:20px;
+    }
+    .search-box{
+        width:100%;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="logo">MediTrack</div>
+    <div class="nav-links">
+        <a href="#">Dashboard</a>
+        <a href="#">Categories</a>
+        <a href="#">Shop</a>
+        <a href="#">Cart</a>
+    </div>
+</div>
+
+<div class="search-wrapper">
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search medicines...">
+        <span class="search-icon">🔍</span>
+    </div>
+</div>
+
+<div class="products" id="productList">
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5" alt="">
+        <div class="card-content">
+            <h3>Paracetamol 500mg</h3>
+            <div class="description">
+                Used to relieve pain and reduce fever. Effective for cold, flu and body pain relief.
+            </div>
+            <div class="price">₹25</div>
+            <div class="rating">★★★★★</div>
+            <button class="add-btn">Add to Cart</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2" alt="">
+        <div class="card-content">
+            <h3>Vitamin C Tablets</h3>
+            <div class="description">
+                Boosts immunity and improves overall health. Suitable for daily consumption.
+            </div>
+            <div class="price">₹60</div>
+            <div class="rating">★★★★☆</div>
+            <button class="add-btn">Add to Cart</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+document.getElementById('searchInput').addEventListener('keyup', function(){
+    let filter = this.value.toLowerCase();
+    let cards = document.querySelectorAll('.card');
+    cards.forEach(function(card){
+        let title = card.querySelector('h3').innerText.toLowerCase();
+        card.style.display = title.includes(filter) ? "block" : "none";
+    });
+});
+</script>
+
+</body>
+</html>

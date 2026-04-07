@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Admin View Products</title>
+
+<style>
+body{
+    font-family:Arial;
+    background:#f4f4f4;
+}
+
+.header{
+    background:green;
+    color:white;
+    text-align:center;
+    padding:20px;
+    font-size:24px;
+}
+
+table{
+    width:90%;
+    margin:30px auto;
+    border-collapse:collapse;
+    background:white;
+}
+
+th{
+    background:green;
+    color:white;
+    padding:10px;
+}
+
+td{
+    padding:10px;
+    text-align:center;
+    border-bottom:1px solid #ddd;
+}
+
+td img{
+    width:60px;
+    height:60px;
+    object-fit:cover;
+}
+
+button{
+    padding:5px 10px;
+    cursor:pointer;
+}
+
+.delete{
+    color:red;
+}
+.edit{
+    color:blue;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">Admin View Products</div>
+
+<h2 style="text-align:center;">All Products</h2>
+
+<table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Name</th>
+<th>Image</th>
+<th>Price</th>
+<th>Category</th>
+<th>Edit</th>
+<th>Delete</th>
+</tr>
+</thead>
+
+<tbody id="productTable"></tbody>
+</table>
+
+<script>
+
+let products = JSON.parse(localStorage.getItem("products")) || [];
+let table = document.getElementById("productTable");
+
+function displayProducts(){
+
+    table.innerHTML="";
+
+    products.forEach((p,index)=>{
+
+        table.innerHTML += `
+        <tr>
+            <td>${index+1}</td>
+            <td>${p.title}</td>
+            <td><img src="${p.img}"></td>
+            <td>${p.price}</td>
+            <td>${p.category}</td>
+            <td><button class="edit" onclick="editProduct(${index})">Edit</button></td>
+            <td><button class="delete" onclick="deleteProduct(${index})">Delete</button></td>
+        </tr>
+        `;
+
+    });
+
+}
+
+function deleteProduct(index){
+
+    if(confirm("Delete this product?")){
+
+        products.splice(index,1);
+
+        localStorage.setItem("products", JSON.stringify(products));
+
+        displayProducts();
+
+    }
+
+}
+
+function editProduct(index){
+
+    let newTitle = prompt("Edit Name", products[index].title);
+    let newPrice = prompt("Edit Price", products[index].price);
+
+    if(newTitle) products[index].title=newTitle;
+    if(newPrice) products[index].price=newPrice;
+
+    localStorage.setItem("products", JSON.stringify(products));
+
+    displayProducts();
+
+}
+
+displayProducts();
+
+</script>
+
+</body>
+</html>
+```
